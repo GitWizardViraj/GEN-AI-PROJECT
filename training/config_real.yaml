@@ -1,0 +1,28 @@
+# Training configuration for DefectNet on the REAL Kaggle casting dataset
+# (binary: ok vs defective). See data/real_dataset_loader.py for the expected
+# folder layout.
+
+data:
+  # Point this at wherever you unzipped the Kaggle download, e.g.:
+  #   data/real_casting/casting_data   (contains train/ and test/ subfolders)
+  root_dir: "data/real_casting/casting_data"
+  img_size: 64
+  val_frac: 0.15
+  max_samples: 4000        # cap for reasonable CPU/NumPy training time; raise if you have time
+  seed: 0
+
+model:
+  num_classes: 2            # ok, defective
+  checkpoint_path: "checkpoints/defectnet_real.npz"
+
+train:
+  epochs: 12
+  batch_size: 32
+  learning_rate: 0.001
+  bbox_loss_weight: 0.0      # no bbox labels in this dataset -> disabled
+  severity_loss_weight: 0.5  # severity is a crude 0/1 proxy here, low weight
+  seed: 42
+
+genai:
+  llm_model: "claude-sonnet-5"
+  max_tokens: 600

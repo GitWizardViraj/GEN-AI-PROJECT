@@ -1,0 +1,23 @@
+# Training configuration for DefectNet (Core AI Defect Detection Pipeline)
+
+data:
+  samples_dir: "data/samples"
+  img_size: 64
+  val_frac: 0.2
+  seed: 0
+
+model:
+  num_classes: 5          # normal, crack, dent, rust, scratch
+  checkpoint_path: "checkpoints/defectnet.npz"
+
+train:
+  epochs: 15
+  batch_size: 16
+  learning_rate: 0.001
+  bbox_loss_weight: 2.0
+  severity_loss_weight: 1.0
+  seed: 42
+
+genai:
+  llm_model: "claude-sonnet-5"     # used only if ANTHROPIC_API_KEY is set
+  max_tokens: 600
